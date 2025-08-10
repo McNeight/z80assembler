@@ -28,152 +28,166 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(EditorWindow));
-            this.fastColoredTextBox1 = new FastColoredTextBoxNS.FastColoredTextBox();
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
-            this.editToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem_redo = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripMenuItem_undo = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
-            this.cutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.copyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.pasteToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
-            this.toolStripButton_save = new System.Windows.Forms.ToolStripButton();
-            ((System.ComponentModel.ISupportInitialize)(this.fastColoredTextBox1)).BeginInit();
-            this.menuStrip1.SuspendLayout();
-            this.toolStrip1.SuspendLayout();
+            this.fctb = new FastColoredTextBoxNS.FastColoredTextBox();
+            this.ms = new System.Windows.Forms.MenuStrip();
+            this.tsmiEdit = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiEditRedo = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiEditUndo = new System.Windows.Forms.ToolStripMenuItem();
+            this.tss = new System.Windows.Forms.ToolStripSeparator();
+            this.tsmiEditCut = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiEditCopy = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiEditPaste = new System.Windows.Forms.ToolStripMenuItem();
+            this.ts = new System.Windows.Forms.ToolStrip();
+            this.tsbSave = new System.Windows.Forms.ToolStripButton();
+            ((System.ComponentModel.ISupportInitialize)(this.fctb)).BeginInit();
+            this.ms.SuspendLayout();
+            this.ts.SuspendLayout();
             this.SuspendLayout();
             // 
-            // fastColoredTextBox1
+            // fctb
             // 
-            this.fastColoredTextBox1.AutoScrollMinSize = new System.Drawing.Size(187, 364);
-            this.fastColoredTextBox1.BackBrush = null;
-            this.fastColoredTextBox1.CharHeight = 14;
-            this.fastColoredTextBox1.CharWidth = 8;
-            this.fastColoredTextBox1.Cursor = System.Windows.Forms.Cursors.IBeam;
-            this.fastColoredTextBox1.DisabledColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
-            this.fastColoredTextBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.fastColoredTextBox1.IsReplaceMode = false;
-            this.fastColoredTextBox1.Location = new System.Drawing.Point(0, 24);
-            this.fastColoredTextBox1.Name = "fastColoredTextBox1";
-            this.fastColoredTextBox1.Paddings = new System.Windows.Forms.Padding(0);
-            this.fastColoredTextBox1.SelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(255)))));
-            this.fastColoredTextBox1.Size = new System.Drawing.Size(609, 400);
-            this.fastColoredTextBox1.TabIndex = 0;
-            this.fastColoredTextBox1.Text = "fastColoredTextBox1\r\n\r\nsdf\r\nd\r\nsf\r\nsdsd\r\nsd\r\nfd\r\n\r\n\r\nsdf\r\n\r\nsdf\r\n\r\nsdfsd\r\nfsdf\r\ns" +
+            this.fctb.AutoCompleteBracketsList = new char[] {
+        '(',
+        ')',
+        '{',
+        '}',
+        '[',
+        ']',
+        '\"',
+        '\"',
+        '\'',
+        '\''};
+            this.fctb.AutoScrollMinSize = new System.Drawing.Size(187, 364);
+            this.fctb.BackBrush = null;
+            this.fctb.CharHeight = 14;
+            this.fctb.CharWidth = 8;
+            this.fctb.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.fctb.DisabledColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))), ((int)(((byte)(180)))));
+            this.fctb.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.fctb.Font = new System.Drawing.Font("Courier New", 9.75F);
+            this.fctb.IsReplaceMode = false;
+            this.fctb.Location = new System.Drawing.Point(0, 24);
+            this.fctb.Name = "fctb";
+            this.fctb.Paddings = new System.Windows.Forms.Padding(0);
+            this.fctb.SelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(255)))));
+            this.fctb.ServiceColors = ((FastColoredTextBoxNS.ServiceColors)(resources.GetObject("fctb.ServiceColors")));
+            this.fctb.Size = new System.Drawing.Size(609, 400);
+            this.fctb.TabIndex = 0;
+            this.fctb.Text = "fastColoredTextBox1\r\n\r\nsdf\r\nd\r\nsf\r\nsdsd\r\nsd\r\nfd\r\n\r\n\r\nsdf\r\n\r\nsdf\r\n\r\nsdfsd\r\nfsdf\r\ns" +
     "df\r\nsd\r\nf\r\nghf\r\njhg\r\njth\r\njhg\r\nhj\r\n\r\ngh";
-            this.fastColoredTextBox1.Zoom = 100;
-            this.fastColoredTextBox1.PaintLine += new System.EventHandler<FastColoredTextBoxNS.PaintLineEventArgs>(this.fastColoredTextBox1_PaintLine);
+            this.fctb.Zoom = 100;
+            this.fctb.PaintLine += new System.EventHandler<FastColoredTextBoxNS.PaintLineEventArgs>(this.fastColoredTextBox1_PaintLine);
             // 
-            // menuStrip1
+            // ms
             // 
-            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.editToolStripMenuItem});
-            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
-            this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(609, 24);
-            this.menuStrip1.TabIndex = 1;
-            this.menuStrip1.Text = "menuStrip1";
+            this.ms.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiEdit});
+            this.ms.Location = new System.Drawing.Point(0, 0);
+            this.ms.Name = "ms";
+            this.ms.Size = new System.Drawing.Size(609, 24);
+            this.ms.TabIndex = 1;
+            this.ms.Text = "menuStrip1";
             // 
-            // editToolStripMenuItem
+            // tsmiEdit
             // 
-            this.editToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem_redo,
-            this.toolStripMenuItem_undo,
-            this.toolStripSeparator6,
-            this.cutToolStripMenuItem,
-            this.copyToolStripMenuItem,
-            this.pasteToolStripMenuItem});
-            this.editToolStripMenuItem.Name = "editToolStripMenuItem";
-            this.editToolStripMenuItem.Size = new System.Drawing.Size(39, 20);
-            this.editToolStripMenuItem.Text = "Edit";
+            this.tsmiEdit.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiEditUndo,
+            this.tsmiEditRedo,
+            this.tss,
+            this.tsmiEditCut,
+            this.tsmiEditCopy,
+            this.tsmiEditPaste});
+            this.tsmiEdit.Name = "tsmiEdit";
+            this.tsmiEdit.Size = new System.Drawing.Size(39, 20);
+            this.tsmiEdit.Text = "Edit";
             // 
-            // toolStripMenuItem_redo
+            // tsmiEditRedo
             // 
-            this.toolStripMenuItem_redo.Name = "toolStripMenuItem_redo";
-            this.toolStripMenuItem_redo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y)));
-            this.toolStripMenuItem_redo.Size = new System.Drawing.Size(144, 22);
-            this.toolStripMenuItem_redo.Text = "Redo";
-            this.toolStripMenuItem_redo.Click += new System.EventHandler(this.toolStripMenuItem_redo_Click);
+            this.tsmiEditRedo.Name = "tsmiEditRedo";
+            this.tsmiEditRedo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Y)));
+            this.tsmiEditRedo.Size = new System.Drawing.Size(180, 22);
+            this.tsmiEditRedo.Text = "Redo";
+            this.tsmiEditRedo.Click += new System.EventHandler(this.toolStripMenuItem_redo_Click);
             // 
-            // toolStripMenuItem_undo
+            // tsmiEditUndo
             // 
-            this.toolStripMenuItem_undo.Name = "toolStripMenuItem_undo";
-            this.toolStripMenuItem_undo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Z)));
-            this.toolStripMenuItem_undo.Size = new System.Drawing.Size(144, 22);
-            this.toolStripMenuItem_undo.Text = "Undo";
-            this.toolStripMenuItem_undo.Click += new System.EventHandler(this.toolStripMenuItem_undo_Click);
+            this.tsmiEditUndo.Name = "tsmiEditUndo";
+            this.tsmiEditUndo.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Z)));
+            this.tsmiEditUndo.Size = new System.Drawing.Size(180, 22);
+            this.tsmiEditUndo.Text = "Undo";
+            this.tsmiEditUndo.Click += new System.EventHandler(this.toolStripMenuItem_undo_Click);
             // 
-            // toolStripSeparator6
+            // tss
             // 
-            this.toolStripSeparator6.Name = "toolStripSeparator6";
-            this.toolStripSeparator6.Size = new System.Drawing.Size(141, 6);
+            this.tss.Name = "tss";
+            this.tss.Size = new System.Drawing.Size(177, 6);
             // 
-            // cutToolStripMenuItem
+            // tsmiEditCut
             // 
-            this.cutToolStripMenuItem.Name = "cutToolStripMenuItem";
-            this.cutToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.X)));
-            this.cutToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
-            this.cutToolStripMenuItem.Text = "Cut";
-            this.cutToolStripMenuItem.Click += new System.EventHandler(this.cutToolStripMenuItem_Click);
+            this.tsmiEditCut.Name = "tsmiEditCut";
+            this.tsmiEditCut.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.X)));
+            this.tsmiEditCut.Size = new System.Drawing.Size(180, 22);
+            this.tsmiEditCut.Text = "Cut";
+            this.tsmiEditCut.Click += new System.EventHandler(this.cutToolStripMenuItem_Click);
             // 
-            // copyToolStripMenuItem
+            // tsmiEditCopy
             // 
-            this.copyToolStripMenuItem.Name = "copyToolStripMenuItem";
-            this.copyToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C)));
-            this.copyToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
-            this.copyToolStripMenuItem.Text = "Copy";
-            this.copyToolStripMenuItem.Click += new System.EventHandler(this.copyToolStripMenuItem_Click);
+            this.tsmiEditCopy.Name = "tsmiEditCopy";
+            this.tsmiEditCopy.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.C)));
+            this.tsmiEditCopy.Size = new System.Drawing.Size(180, 22);
+            this.tsmiEditCopy.Text = "Copy";
+            this.tsmiEditCopy.Click += new System.EventHandler(this.copyToolStripMenuItem_Click);
             // 
-            // pasteToolStripMenuItem
+            // tsmiEditPaste
             // 
-            this.pasteToolStripMenuItem.Name = "pasteToolStripMenuItem";
-            this.pasteToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.V)));
-            this.pasteToolStripMenuItem.Size = new System.Drawing.Size(144, 22);
-            this.pasteToolStripMenuItem.Text = "Paste";
-            this.pasteToolStripMenuItem.Click += new System.EventHandler(this.pasteToolStripMenuItem_Click);
+            this.tsmiEditPaste.Name = "tsmiEditPaste";
+            this.tsmiEditPaste.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.V)));
+            this.tsmiEditPaste.Size = new System.Drawing.Size(180, 22);
+            this.tsmiEditPaste.Text = "Paste";
+            this.tsmiEditPaste.Click += new System.EventHandler(this.pasteToolStripMenuItem_Click);
             // 
-            // toolStrip1
+            // ts
             // 
-            this.toolStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripButton_save});
-            this.toolStrip1.Location = new System.Drawing.Point(0, 24);
-            this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(609, 25);
-            this.toolStrip1.TabIndex = 2;
-            this.toolStrip1.Text = "toolStrip1";
-            this.toolStrip1.Visible = false;
+            this.ts.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsbSave});
+            this.ts.Location = new System.Drawing.Point(0, 24);
+            this.ts.Name = "ts";
+            this.ts.Size = new System.Drawing.Size(609, 25);
+            this.ts.TabIndex = 2;
+            this.ts.Text = "toolStrip1";
+            this.ts.Visible = false;
             // 
-            // toolStripButton_save
+            // tsbSave
             // 
-            this.toolStripButton_save.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.toolStripButton_save.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton_save.Image")));
-            this.toolStripButton_save.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton_save.MergeAction = System.Windows.Forms.MergeAction.Insert;
-            this.toolStripButton_save.MergeIndex = 1;
-            this.toolStripButton_save.Name = "toolStripButton_save";
-            this.toolStripButton_save.Size = new System.Drawing.Size(23, 22);
-            this.toolStripButton_save.Text = "toolStripButton1";
-            this.toolStripButton_save.ToolTipText = "Save current file";
-            this.toolStripButton_save.Click += new System.EventHandler(this.toolStripButton_save_Click);
+            this.tsbSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.tsbSave.Image = ((System.Drawing.Image)(resources.GetObject("tsbSave.Image")));
+            this.tsbSave.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.tsbSave.MergeAction = System.Windows.Forms.MergeAction.Insert;
+            this.tsbSave.MergeIndex = 1;
+            this.tsbSave.Name = "tsbSave";
+            this.tsbSave.Size = new System.Drawing.Size(23, 22);
+            this.tsbSave.Text = "toolStripButton1";
+            this.tsbSave.ToolTipText = "Save current file";
+            this.tsbSave.Click += new System.EventHandler(this.toolStripButton_save_Click);
             // 
             // EditorWindow
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
             this.ClientSize = new System.Drawing.Size(609, 424);
-            this.Controls.Add(this.toolStrip1);
-            this.Controls.Add(this.fastColoredTextBox1);
-            this.Controls.Add(this.menuStrip1);
+            this.Controls.Add(this.ts);
+            this.Controls.Add(this.fctb);
+            this.Controls.Add(this.ms);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.MainMenuStrip = this.menuStrip1;
+            this.MainMenuStrip = this.ms;
             this.Name = "EditorWindow";
             this.Text = "EditorWindow";
-            ((System.ComponentModel.ISupportInitialize)(this.fastColoredTextBox1)).EndInit();
-            this.menuStrip1.ResumeLayout(false);
-            this.menuStrip1.PerformLayout();
-            this.toolStrip1.ResumeLayout(false);
-            this.toolStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.fctb)).EndInit();
+            this.ms.ResumeLayout(false);
+            this.ms.PerformLayout();
+            this.ts.ResumeLayout(false);
+            this.ts.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -181,16 +195,16 @@
 
         #endregion
 
-        private FastColoredTextBoxNS.FastColoredTextBox fastColoredTextBox1;
-        private System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem editToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_redo;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem_undo;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
-        private System.Windows.Forms.ToolStripMenuItem cutToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem copyToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem pasteToolStripMenuItem;
-        private System.Windows.Forms.ToolStrip toolStrip1;
-        private System.Windows.Forms.ToolStripButton toolStripButton_save;
+        private FastColoredTextBoxNS.FastColoredTextBox fctb;
+        private System.Windows.Forms.MenuStrip ms;
+        private System.Windows.Forms.ToolStripMenuItem tsmiEdit;
+        private System.Windows.Forms.ToolStripMenuItem tsmiEditRedo;
+        private System.Windows.Forms.ToolStripMenuItem tsmiEditUndo;
+        private System.Windows.Forms.ToolStripSeparator tss;
+        private System.Windows.Forms.ToolStripMenuItem tsmiEditCut;
+        private System.Windows.Forms.ToolStripMenuItem tsmiEditCopy;
+        private System.Windows.Forms.ToolStripMenuItem tsmiEditPaste;
+        private System.Windows.Forms.ToolStrip ts;
+        private System.Windows.Forms.ToolStripButton tsbSave;
     }
 }

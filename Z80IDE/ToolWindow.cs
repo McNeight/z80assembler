@@ -1,13 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="ToolWindow.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
+
 using WeifenLuo.WinFormsUI.Docking;
 
-namespace DockSample
+namespace Z80IDE
 {
     public partial class ToolWindow : DockContent
     {

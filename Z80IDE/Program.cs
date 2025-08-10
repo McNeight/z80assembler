@@ -1,27 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿// <copyright file="Program.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
+
+using System;
 using System.Windows.Forms;
 
 namespace Z80IDE
 {
-    static class Program
+    internal static class Program
     {
-
-        public static Form MainForm;
-
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
-        /// 
-
+        ///
         [STAThread]
-        static void Main()
+        private static void Main()
         {
+#if NET6_0_OR_GREATER
+            // To customize application configuration such as set high DPI settings or default font,
+            // see https://aka.ms/applicationconfiguration.
+            ApplicationConfiguration.Initialize();
+#else
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            MainForm = new Form1();
-            Application.Run(MainForm);
+#endif
+            Application.Run(new Z80IDE());
         }
     }
 }

@@ -1,20 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
-using WeifenLuo.WinFormsUI.Docking;
-using DockSample;
+﻿// <copyright file="SolutionSettings.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
+
+using System;
 using System.Collections;
+using System.Windows.Forms;
+
+using WeifenLuo.WinFormsUI.Docking;
 
 namespace Z80IDE
 {
     public partial class SolutionSettings : DockContent
     {
-        Solution sol;
+        private Solution sol;
         private ListViewColumnSorter lvwColumnSorter;
 
         public SolutionSettings(Solution sol)
@@ -26,9 +26,8 @@ namespace Z80IDE
             textBox_solutionrootfolder.Text = sol.details.basefolder;
             textBox_ramstart.Text = sol.details.ramstart.ToString();
 
-            foreach(file f in sol.details.files)
+            foreach (SolutionFile f in sol.details.files)
             {
-
                 ListViewItem p = new ListViewItem(f.name);
 
                 ListViewItem.ListViewSubItem si = new ListViewItem.ListViewSubItem(p, f.assemblefile.ToString());
@@ -49,17 +48,14 @@ namespace Z80IDE
 
                 lvwColumnSorter = new ListViewColumnSorter();
                 listView_filelist.ListViewItemSorter = lvwColumnSorter;
-
             }
-
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-
-            foreach (ListViewItem i in this.listView_filelist.SelectedItems)
+            foreach (ListViewItem i in listView_filelist.SelectedItems)
             {
-                foreach (file f in sol.details.files)
+                foreach (SolutionFile f in sol.details.files)
                 {
                     if (f.name == i.Text)
                     {
@@ -67,18 +63,15 @@ namespace Z80IDE
                         i.SubItems[2].Text = f.order.ToString();
                         break;
                     }
-
                 }
-
             }
-
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            foreach (ListViewItem i in this.listView_filelist.SelectedItems)
+            foreach (ListViewItem i in listView_filelist.SelectedItems)
             {
-                foreach (file f in sol.details.files)
+                foreach (SolutionFile f in sol.details.files)
                 {
                     if (f.name == i.Text)
                     {
@@ -86,9 +79,7 @@ namespace Z80IDE
                         i.SubItems[2].Text = f.order.ToString();
                         break;
                     }
-
                 }
-
             }
         }
 
@@ -113,20 +104,24 @@ namespace Z80IDE
             listviewY = (ListViewItem)y;
 
             if (listviewX.SubItems[1].Text == "True" && listviewY.SubItems[1].Text == "False")
+            {
                 return -1;
+            }
 
             if (listviewX.SubItems[1].Text == "False" && listviewY.SubItems[1].Text == "True")
+            {
                 return 1;
-
+            }
 
             if (listviewX.SubItems[1].Text == "False" && listviewY.SubItems[1].Text == "False")
+            {
                 return 0;
+            }
 
             // Compare the two items
             compareResult = ObjectCompare.Compare(listviewX.SubItems[ColumnToSort].Text, listviewY.SubItems[ColumnToSort].Text);
 
             return compareResult;
         }
-
     }
 }

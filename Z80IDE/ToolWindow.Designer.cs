@@ -1,4 +1,4 @@
-namespace DockSample
+namespace Z80IDE
 {
     partial class ToolWindow
     {
@@ -29,63 +29,63 @@ namespace DockSample
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
-            this.option1ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.option2ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.option3ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.contextMenuStrip1.SuspendLayout();
+            this.cms = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.tsmiOption1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiOption2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmiOption3 = new System.Windows.Forms.ToolStripMenuItem();
+            this.cms.SuspendLayout();
             this.SuspendLayout();
             // 
-            // contextMenuStrip1
+            // cms
             // 
-            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.option1ToolStripMenuItem,
-            this.option2ToolStripMenuItem,
-            this.option3ToolStripMenuItem});
-            this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(113, 70);
+            this.cms.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.tsmiOption1,
+            this.tsmiOption2,
+            this.tsmiOption3});
+            this.cms.Name = "contextMenuStrip1";
+            this.cms.Size = new System.Drawing.Size(121, 70);
             // 
-            // option1ToolStripMenuItem
+            // tsmiOption1
             // 
-            this.option1ToolStripMenuItem.Name = "option1ToolStripMenuItem";
-            this.option1ToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.option1ToolStripMenuItem.Text = "Option&1";
+            this.tsmiOption1.Name = "tsmiOption1";
+            this.tsmiOption1.Size = new System.Drawing.Size(120, 22);
+            this.tsmiOption1.Text = "Option &1";
             // 
-            // option2ToolStripMenuItem
+            // tsmiOption2
             // 
-            this.option2ToolStripMenuItem.Name = "option2ToolStripMenuItem";
-            this.option2ToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.option2ToolStripMenuItem.Text = "Option&2";
+            this.tsmiOption2.Name = "tsmiOption2";
+            this.tsmiOption2.Size = new System.Drawing.Size(120, 22);
+            this.tsmiOption2.Text = "Option &2";
             // 
-            // option3ToolStripMenuItem
+            // tsmiOption3
             // 
-            this.option3ToolStripMenuItem.Name = "option3ToolStripMenuItem";
-            this.option3ToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
-            this.option3ToolStripMenuItem.Text = "Option&3";
+            this.tsmiOption3.Name = "tsmiOption3";
+            this.tsmiOption3.Size = new System.Drawing.Size(120, 22);
+            this.tsmiOption3.Text = "Option &3";
             // 
             // ToolWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(292, 266);
-            this.DockAreas = ((WeifenLuo.WinFormsUI.Docking.DockAreas)(((((WeifenLuo.WinFormsUI.Docking.DockAreas.Float | WeifenLuo.WinFormsUI.Docking.DockAreas.DockLeft)
-                        | WeifenLuo.WinFormsUI.Docking.DockAreas.DockRight)
-                        | WeifenLuo.WinFormsUI.Docking.DockAreas.DockTop)
-                        | WeifenLuo.WinFormsUI.Docking.DockAreas.DockBottom)));
+            this.DockAreas = ((WeifenLuo.WinFormsUI.Docking.DockAreas)(((((WeifenLuo.WinFormsUI.Docking.DockAreas.Float | WeifenLuo.WinFormsUI.Docking.DockAreas.DockLeft) 
+            | WeifenLuo.WinFormsUI.Docking.DockAreas.DockRight) 
+            | WeifenLuo.WinFormsUI.Docking.DockAreas.DockTop) 
+            | WeifenLuo.WinFormsUI.Docking.DockAreas.DockBottom)));
             this.Name = "ToolWindow";
-            this.TabPageContextMenuStrip = this.contextMenuStrip1;
+            this.TabPageContextMenuStrip = this.cms;
             this.TabText = "ToolWindow";
             this.Text = "ToolWindow";
-            this.contextMenuStrip1.ResumeLayout(false);
+            this.cms.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem option1ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem option2ToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem option3ToolStripMenuItem;
+        private System.Windows.Forms.ContextMenuStrip cms;
+        private System.Windows.Forms.ToolStripMenuItem tsmiOption1;
+        private System.Windows.Forms.ToolStripMenuItem tsmiOption2;
+        private System.Windows.Forms.ToolStripMenuItem tsmiOption3;
     }
 }

@@ -1,27 +1,24 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using WeifenLuo.WinFormsUI.Docking;
-using Z80IDE;
+﻿// <copyright file="DummySolutionExplorer.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
 
-namespace DockSample
+using System;
+using System.Windows.Forms;
+
+namespace Z80IDE
 {
     public partial class DummySolutionExplorer : ToolWindow
     {
-
         public delegate void SelectedFileEventHandler(object sender, SelectedFileEventArgs e);
-        public event  SelectedFileEventHandler SelectedFile;
 
-        
+        public event SelectedFileEventHandler SelectedFile;
 
-        Solution solution;
-        TreeNode selected;
+        private Solution solution;
+        private TreeNode selected;
 
-        public DummySolutionExplorer(Solution solution )
+        public DummySolutionExplorer(Solution solution)
         {
             this.solution = solution;
             this.solution.Changed += new Solution.ChangedEventHandler(solution_Changed);
@@ -32,34 +29,28 @@ namespace DockSample
             treeView1.NodeMouseClick += new TreeNodeMouseClickEventHandler(treeView1_NodeMouseClick);
         }
 
-        void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
-            if (e.Button == System.Windows.Forms.MouseButtons.Right && e.Node!=null && e.Node.Parent!=null)
+            if (e.Button == System.Windows.Forms.MouseButtons.Right && e.Node != null && e.Node.Parent != null)
             {
                 selected = e.Node;
 
-              
-                ((ToolStripMenuItem)(contextMenuStrip1.Items[0])).Checked = solution.isassemblyrequired(selected.Text);
-                
-          
+                ((ToolStripMenuItem)(cms.Items[0])).Checked = solution.isassemblyrequired(selected.Text);
 
-                contextMenuStrip1.Show(treeView1,e.Location);
+                cms.Show(treeView1, e.Location);
             }
         }
 
-        void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
+        private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
-            if (SelectedFile != null && e.Node!=null )
+            if (SelectedFile != null && e.Node != null)
             {
-                SelectedFileEventArgs e2 = new SelectedFileEventArgs(e.Node.Name,e.Node.Parent==null);
+                SelectedFileEventArgs e2 = new SelectedFileEventArgs(e.Node.Name, e.Node.Parent == null);
                 SelectedFile(this, e2);
             }
-
-            
-
         }
 
-        void solution_Changed(object sender, EventArgs e)
+        private void solution_Changed(object sender, EventArgs e)
         {
             updatetreeview();
         }
@@ -73,20 +64,21 @@ namespace DockSample
         {
             treeView1.Nodes.Clear();
 
-            TreeNode parent = new TreeNode(solution.details.name, 0,0);
+            TreeNode parent = new TreeNode(solution.details.name, 0, 0);
             treeView1.Nodes.Add(parent);
 
-            foreach (file f in solution.details.files)
+            foreach (SolutionFile f in solution.details.files)
             {
                 int type = 7;
 
                 if (f.assemblefile == false)
+                {
                     type = 6;
+                }
 
                 TreeNode child = new TreeNode(f.name, type, type);
                 child.Name = f.name;
                 parent.Nodes.Add(child);
-
             }
 
             treeView1.ExpandAll();
@@ -95,27 +87,26 @@ namespace DockSample
         private void removeFromSolutionToolStripMenuItem_Click(object sender, EventArgs e)
         {
             if (selected == null)
+            {
                 return;
+            }
 
             if (selected.Parent != null)
             {
                 solution.removefile(selected.Name);
             }
-
         }
 
         private void assembleFileToolStripMenuItem_Click(object sender, EventArgs e)
         {
-          
-            ToolStripMenuItem m = (ToolStripMenuItem) sender;
-            bool ischecked= ((ToolStripMenuItem)(contextMenuStrip1.Items[0])).Checked;
+            ToolStripMenuItem m = (ToolStripMenuItem)sender;
+            bool ischecked = ((ToolStripMenuItem)(cms.Items[0])).Checked;
             solution.setassemblyrequired(selected.Text, ischecked);
 
             if (ischecked == true)
             {
                 selected.ImageIndex = 7;
                 selected.StateImageIndex = 7;
-
             }
             else
             {
@@ -125,17 +116,5 @@ namespace DockSample
 
             treeView1.Update();
         }
-    }
-
-    public class SelectedFileEventArgs : EventArgs
-    {
-        public SelectedFileEventArgs(string name,bool rootnode=false)
-        {
-            this.name = name;
-            this.rootnode = rootnode;
-        }
-
-        public string name;
-        public bool rootnode;
     }
 }

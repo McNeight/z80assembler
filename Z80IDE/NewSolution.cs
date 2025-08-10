@@ -1,30 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="NewSolution.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
+
+using System;
 using System.IO;
+using System.Windows.Forms;
+
 using WeifenLuo.WinFormsUI.Docking;
-using DockSample;
 
 namespace Z80IDE
 {
-    public partial class NewSolution :  DockContent
+    public partial class NewSolution : DockContent
     {
+        private Solution sol;
 
-        Solution sol;
-
-        public NewSolution(Solution sol=null)
+        public NewSolution(Solution sol = null)
         {
             InitializeComponent();
 
             if (sol == null)
             {
                 this.sol = new Solution();
-
             }
             else
             {
@@ -37,33 +35,30 @@ namespace Z80IDE
 
         private void button_ok_Click(object sender, EventArgs e)
         {
+            sol.details.name = textBox_solutionname.Text;
+            sol.details.basefolder = textBox_solutionroot.Text + System.IO.Path.DirectorySeparatorChar + sol.details.name;
+            sol.details.filefolder = sol.details.basefolder + System.IO.Path.DirectorySeparatorChar + "files";
+            sol.details.name = textBox_solutionname.Text;
 
-           sol.details.name = textBox_solutionname.Text;
-           sol.details.basefolder = textBox_solutionroot.Text + System.IO.Path.DirectorySeparatorChar + sol.details.name;
-           sol.details.filefolder = sol.details.basefolder + System.IO.Path.DirectorySeparatorChar + "files";
-           sol.details.name = textBox_solutionname.Text;
+            sol.details.ramstart = int.Parse(textBox_ramstart.Text);
 
-           sol.details.ramstart = int.Parse(textBox_ramstart.Text);
+            if (Directory.Exists(sol.details.basefolder))
+            {
+                MessageBox.Show("Directory " + sol.details.basefolder + " already exists");
+                return;
+            }
 
-           if (Directory.Exists(sol.details.basefolder))
-           {
-               MessageBox.Show("Directory " + sol.details.basefolder + " already exists");
-               return;
-           }
+            Directory.CreateDirectory(sol.details.basefolder);
+            Directory.CreateDirectory(sol.details.filefolder);
 
-           Directory.CreateDirectory(sol.details.basefolder);
-           Directory.CreateDirectory(sol.details.filefolder);
-           
-           DialogResult = DialogResult.OK;
-           Close();
-
+            DialogResult = DialogResult.OK;
+            Close();
         }
 
         private void button_cancel_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;
             Close();
-
         }
 
         private void button_changefolder_Click(object sender, EventArgs e)
@@ -78,12 +73,10 @@ namespace Z80IDE
             {
                 string folderName = fbd.SelectedPath;
                 textBox_solutionroot.Text = folderName;
-
             }
-
         }
 
-        public solutiondetails getsolution()
+        public SolutionDetails getsolution()
         {
             return sol.details;
         }

@@ -1,173 +1,44 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
-    <ProductVersion>8.0.30703</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{0935CC67-D26A-46F3-8D9D-77CD8BB9CAC2}</ProjectGuid>
+    <TargetFrameworks>net462;net47;net471;net472;net48;net481;net8.0-windows</TargetFrameworks>
     <OutputType>WinExe</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Z80IDE</RootNamespace>
-    <AssemblyName>Z80IDE</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <TargetFrameworkProfile>
-    </TargetFrameworkProfile>
-    <FileAlignment>512</FileAlignment>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <Copyright>Copyright © 2014 Robin Cornelius. Copyright © 2025 Neil McNeight. Licensed under MIT?</Copyright>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <BaseOutputPath>..\bin\</BaseOutputPath>
+    <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
+    <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
+    <EnableNETAnalyzers>True</EnableNETAnalyzers>
+    <AnalysisLevel>latest-all</AnalysisLevel>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
-    <PlatformTarget>x86</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
-    <PlatformTarget>x86</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
+  
   <ItemGroup>
-    <Reference Include="Be.Windows.Forms.HexBox, Version=1.4.2.21184, Culture=neutral, PublicKeyToken=e0e5adf0ebc99863, processorArchitecture=MSIL" />
-    <Reference Include="FastColoredTextBox">
-      <HintPath>..\FastColoredTextBox-master\Binary\FastColoredTextBox.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Drawing.Design" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Deployment" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
-    <Reference Include="TabStrip">
-      <HintPath>..\FastColoredTextBox-master\Binary\TabStrip.dll</HintPath>
-    </Reference>
-    <Reference Include="WeifenLuo.WinFormsUI.Docking, Version=2.4.0.16114, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\WeifenLuo.WinFormsUI.Docking.dll</HintPath>
-    </Reference>
+    <ProjectReference Include="..\IntelHex\IntelHex.csproj" />
+    <ProjectReference Include="..\z80assemble\Z80IDE.Assembler.csproj" />
   </ItemGroup>
+  
   <ItemGroup>
-    <Compile Include="BuildManager.cs" />
-    <Compile Include="DummyOutputWindow.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="DummyOutputWindow.designer.cs">
-      <DependentUpon>DummyOutputWindow.cs</DependentUpon>
-    </Compile>
-    <Compile Include="DummySolutionExplorer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="DummySolutionExplorer.designer.cs">
-      <DependentUpon>DummySolutionExplorer.cs</DependentUpon>
-    </Compile>
-    <Compile Include="EditorWindow.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="EditorWindow.Designer.cs">
-      <DependentUpon>EditorWindow.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </Compile>
-    <Compile Include="HexView.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="HexView.Designer.cs">
-      <DependentUpon>HexView.cs</DependentUpon>
-    </Compile>
-    <Compile Include="MemoryByteProvider.cs" />
-    <Compile Include="NewSolution.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="NewSolution.Designer.cs">
-      <DependentUpon>NewSolution.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Solution.cs" />
-    <Compile Include="SolutionSettings.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="SolutionSettings.Designer.cs">
-      <DependentUpon>SolutionSettings.cs</DependentUpon>
-    </Compile>
-    <Compile Include="ToolWindow.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ToolWindow.designer.cs">
-      <DependentUpon>ToolWindow.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="DummyOutputWindow.resx">
-      <DependentUpon>DummyOutputWindow.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="DummySolutionExplorer.resx">
-      <DependentUpon>DummySolutionExplorer.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="EditorWindow.resx">
-      <DependentUpon>EditorWindow.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="HexView.resx">
-      <DependentUpon>HexView.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="NewSolution.resx">
-      <DependentUpon>NewSolution.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <EmbeddedResource Include="SolutionSettings.resx">
-      <DependentUpon>SolutionSettings.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ToolWindow.resx">
-      <DependentUpon>ToolWindow.cs</DependentUpon>
-    </EmbeddedResource>
-    <None Include="app.config" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
+    <PackageReference Include="Be.Windows.Forms.HexBox" Version="1.6.1" />
+    <PackageReference Include="DockPanelSuite" Version="3.1.1" />
+    <PackageReference Include="DockPanelSuite.ThemeVS2015" Version="3.1.1" />
+    <PackageReference Include="FCTB" Version="2.16.24" />
+    <PackageReference Include="MathosParser" Version="2.0.0" />
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\IntelHex\IntelHex.csproj">
-      <Project>{9015282A-EE8A-418E-A5B8-2EAD2628634B}</Project>
-      <Name>IntelHex</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\z80assemble\z80assembler.csproj">
-      <Project>{C3B58DAA-A630-4A3B-B0A1-85479F1847BD}</Project>
-      <Name>z80assembler</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup />
+  
   <ItemGroup>
     <Content Include="syntax.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -179,16 +50,32 @@
     <Content Include="Images\SolutionExplorer.ico" />
     <Content Include="Images\ToolboxWindow.ico" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup>
-    <PostBuildEvent>
-    </PostBuildEvent>
-  </PropertyGroup>
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
+  
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  
 </Project>

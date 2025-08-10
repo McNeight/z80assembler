@@ -1,13 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using WeifenLuo.WinFormsUI.Docking;
+﻿// <copyright file="DummyOutputWindow.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
 
-namespace DockSample
+namespace Z80IDE
 {
     public partial class DummyOutputWindow : ToolWindow, IOutput
     {
@@ -16,22 +13,14 @@ namespace DockSample
             InitializeComponent();
         }
 
-        public void clear()
+        public void Clear()
         {
             textBox1.Clear();
         }
 
-        public void appendmsg(string msg)
+        public void Append(string msg)
         {
-            textBox1.AppendText(msg+"\r\n");
-
+            textBox1.AppendText(msg + "\r\n");
         }
-    }
-
-    public interface IOutput
-    {
-         void clear();
-         void appendmsg(string msg);
-       
     }
 }

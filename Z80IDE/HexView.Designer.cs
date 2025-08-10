@@ -28,41 +28,40 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.hexBox1 = new Be.Windows.Forms.HexBox();
-            this.toolStrip1 = new System.Windows.Forms.ToolStrip();
+            this.hb = new Be.Windows.Forms.HexBox();
+            this.ts = new System.Windows.Forms.ToolStrip();
             this.SuspendLayout();
             // 
-            // hexBox1
+            // hb
             // 
-            this.hexBox1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.hexBox1.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.hexBox1.LineInfoForeColor = System.Drawing.Color.Empty;
-            this.hexBox1.LineInfoVisible = true;
-            this.hexBox1.Location = new System.Drawing.Point(0, 0);
-            this.hexBox1.Name = "hexBox1";
-            this.hexBox1.ShadowSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(60)))), ((int)(((byte)(188)))), ((int)(((byte)(255)))));
-            this.hexBox1.Size = new System.Drawing.Size(292, 266);
-            this.hexBox1.StringViewVisible = true;
-            this.hexBox1.TabIndex = 0;
-            this.hexBox1.UseFixedBytesPerLine = true;
-            this.hexBox1.VScrollBarVisible = true;
+            this.hb.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.hb.Font = new System.Drawing.Font("Courier New", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.hb.LineInfoVisible = true;
+            this.hb.Location = new System.Drawing.Point(0, 0);
+            this.hb.Name = "hb";
+            this.hb.ShadowSelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(60)))), ((int)(((byte)(188)))), ((int)(((byte)(255)))));
+            this.hb.Size = new System.Drawing.Size(292, 266);
+            this.hb.StringViewVisible = true;
+            this.hb.TabIndex = 0;
+            this.hb.UseFixedBytesPerLine = true;
+            this.hb.VScrollBarVisible = true;
             // 
-            // toolStrip1
+            // ts
             // 
-            this.toolStrip1.Location = new System.Drawing.Point(0, 0);
-            this.toolStrip1.Name = "toolStrip1";
-            this.toolStrip1.Size = new System.Drawing.Size(292, 25);
-            this.toolStrip1.TabIndex = 1;
-            this.toolStrip1.Text = "toolStrip1";
-            this.toolStrip1.Visible = false;
+            this.ts.Location = new System.Drawing.Point(0, 0);
+            this.ts.Name = "ts";
+            this.ts.Size = new System.Drawing.Size(292, 25);
+            this.ts.TabIndex = 1;
+            this.ts.Text = "toolStrip1";
+            this.ts.Visible = false;
             // 
             // HexView
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(292, 266);
-            this.Controls.Add(this.toolStrip1);
-            this.Controls.Add(this.hexBox1);
+            this.Controls.Add(this.ts);
+            this.Controls.Add(this.hb);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "HexView";
             this.Text = "HexView";
@@ -73,7 +72,7 @@
 
         #endregion
 
-        private Be.Windows.Forms.HexBox hexBox1;
-        private System.Windows.Forms.ToolStrip toolStrip1;
+        private Be.Windows.Forms.HexBox hb;
+        private System.Windows.Forms.ToolStrip ts;
     }
 }

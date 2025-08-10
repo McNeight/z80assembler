@@ -1,45 +1,44 @@
-﻿using System;
+﻿// <copyright file="BuildManager.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
+
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using z80assemble;
-using Z80IDE;
-using DockSample;
-using IntelHex;
 
 namespace Z80IDE
 {
-    class BuildManager
+    internal class BuildManager
     {
-        Solution solution;
-        IOutput outtarget;
-        private z80assembler assembler;
+        private Solution solution;
+        private IOutput outtarget;
+        private Assembler assembler;
 
         public delegate void ErrHandler(string file, int line, string description);
+
         public event ErrHandler DoErr;
 
         public BuildManager(Solution sol, IOutput outtarget)
         {
-            assembler  = new z80assembler();
-            assembler.loadcommands();
+            assembler = new Assembler();
+            assembler.LoadCommands();
 
-            assembler.DoErr += new z80assembler.ErrHandler(assembler_DoErr);
+            assembler.DoErr += new Assembler.ErrorHandler(assembler_DoErr);
 
-            this.solution = sol;
+            solution = sol;
             this.outtarget = outtarget;
         }
 
-        bool error = false;
+        private bool error;
 
-        void assembler_DoErr(string file, int line, string description)
+        private void assembler_DoErr(string file, int line, string description)
         {
             error = true;
             if (DoErr != null)
+            {
                 DoErr(file, line, description);
+            }
         }
-
-      
-       
 
         public bool build()
         {
@@ -50,17 +49,16 @@ namespace Z80IDE
             //assembler.ramstart = solution.details.ramstart;
             assembler.ramstart = 0x4000;
 
+            assembler.Msg += new Assembler.MsgHandler(assembler_Msg);
 
-            assembler.Msg += new z80assembler.MsgHandler(assembler_Msg);
+            assembler.Reset();
 
-            assembler.reset();
-
-            foreach (file f in solution.details.files)
+            foreach (SolutionFile f in solution.details.files)
             {
                 if (f.assemblefile == true)
                 {
                     assembler_Msg("\r\n Staring file " + f.name);
-                    assembler.partialreset();
+                    assembler.PartialReset();
                     assembler.parse(solution.loadfile(f.name), f.name);
                     assembler.link(); // This is the per file link
                 }
@@ -75,42 +73,36 @@ namespace Z80IDE
             return error;
         }
 
-        void assembler_Msg(string msg)
+        private void assembler_Msg(string msg)
         {
-            outtarget.appendmsg(msg);
+            outtarget.Append(msg);
         }
 
         public byte[] getoutput()
         {
-            
-
             byte[] b = new byte[0xFFFF];
 
             if (assembler != null)
             {
-
                 foreach (KeyValuePair<int, byte> d in assembler.bytes)
                 {
                     b[d.Key] = d.Value;
                 }
-
             }
 
             return b;
-           
         }
 
         public void saveIntelHex(string filename)
         {
-            IntelHex.IntelHex ih = new IntelHex.IntelHex();
+            IntelHex.I8HEX ih = new IntelHex.I8HEX();
 
-            foreach(KeyValuePair<int,byte> kvp in assembler.bytes)
+            foreach (KeyValuePair<int, byte> kvp in assembler.bytes)
             {
-                 ih.rom[kvp.Key] = kvp.Value;
+                ih.bin[kvp.Key] = kvp.Value;
             }
 
-            ih.save(filename);
-           
+            ih.Save(filename);
         }
     }
 }

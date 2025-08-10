@@ -1,19 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="HexView.cs" company="Z80IDE Contributors">
+// Copyright © 2014 Robin Cornelius.
+// Copyright © 2025 Neil McNeight.
+// Licensed under MIT?
+// </copyright>
+
 using WeifenLuo.WinFormsUI.Docking;
-using DockSample;
 
 namespace Z80IDE
 {
-    public partial class HexView :  DockContent
+    public partial class HexView : DockContent
     {
-        MemoryByteProvider mb = new MemoryByteProvider();
+        private MemoryByteProvider mb = new MemoryByteProvider();
+
         public HexView()
         {
             InitializeComponent();
@@ -21,16 +19,15 @@ namespace Z80IDE
 
         public void setdata(byte[] data)
         {
-            hexBox1.ByteProvider = mb;
+            hb.ByteProvider = mb;
 
             long pos = 0;
             foreach (byte b in data)
             {
                 mb.WriteByte(pos++, b);
             }
-            hexBox1.Update();
-            hexBox1.Invalidate();
-            
+            hb.Update();
+            hb.Invalidate();
         }
     }
 }
